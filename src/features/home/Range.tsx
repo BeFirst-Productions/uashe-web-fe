@@ -43,19 +43,28 @@ const deckVariants = {
 };
 
 function RangeCard({ item }: { item: (typeof range)[number] }) {
+  const isPhoto = /\.(jpe?g)$/i.test(item.image);
   return (
-    <article className="relative h-full overflow-hidden rounded-2xl text-white shadow-lg">
-      <Image src={item.image} alt={item.name} fill sizes="(max-width:1024px) 100vw, 620px" className="object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
-      <div className="absolute inset-x-5 bottom-3 pr-14">
-        <h3 className="text-2xl">{item.name}</h3>
-        <p className="mb-3 max-w-xs text-xs">Dependable everyday power for warehouse and distribution work.</p>
-        <p className="border-t border-white/30 pt-1 text-[11px]">Capacity {item.capacity}</p>
+    <article className="relative h-full overflow-hidden rounded-2xl bg-white text-white shadow-lg">
+      <div className="relative h-full w-full">
+        <Image
+          src={item.image}
+          alt={item.name}
+          fill
+          sizes="(max-width:1024px) 100vw, 620px"
+          className={isPhoto ? "object-cover object-[50%_72%]" : "object-cover object-[50%_28%]"}
+        />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/78 from-0% via-navy/38 via-32% to-transparent to-58%" />
+      <div className="absolute inset-x-5 bottom-4 pr-14 drop-shadow-[0_1px_8px_rgba(7,18,44,0.85)]">
+        <h3 className="text-2xl font-medium">{item.name}</h3>
+        <p className="mb-3 max-w-sm text-xs text-white/95">{item.description}</p>
+        <p className="border-t border-white/30 pt-1.5 text-[11px] text-white/90">{item.capacity}</p>
       </div>
       <Link
         href={item.href}
         aria-label={`Explore ${item.name}`}
-        className="absolute bottom-8 right-5 grid size-10 place-items-center rounded-xl bg-navy transition-transform hover:rotate-45"
+        className="absolute bottom-6 right-5 grid size-10 place-items-center rounded-xl bg-white text-navy shadow-sm transition-transform hover:rotate-45"
       >
         <ArrowUpRight className="size-5" aria-hidden />
       </Link>

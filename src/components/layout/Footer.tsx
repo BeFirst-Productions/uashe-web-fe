@@ -160,7 +160,7 @@ export function Footer() {
 
             <m.div variants={logoVariants} className="mb-5 pt-1">
               <Image
-                src="/images/logo-white.webp"
+                src="/images/UASHE-white logo.png"
                 alt="United Al Saqer"
                 width={500}
                 height={140}

@@ -1,11 +1,38 @@
 import { Factory, Layers, ShieldCheck, UserRound } from "lucide-react";
 
 export const range = [
-  { id: "a2-standard", name: "A2 Series Forklift", capacity: "1.5T – 3.8T", image: "/images/range-1.webp", href: "/products/a2-series" },
-  { id: "a2-heavy", name: "A2 Series Heavy Forklift", capacity: "4.0T – 5.5T", image: "/images/range-2.webp", href: "/products/a2-series" },
-  { id: "x-series", name: "X Series Forklift", capacity: "5.0T – 10T", image: "/images/range-3.webp", href: "/products/x-series" },
-  { id: "x-heavy", name: "X Series Large Capacity", capacity: "12T – 16T", image: "/images/products/hero.webp", href: "/products/x-series-heavy" },
-  { id: "rough-terrain", name: "Rough Terrain Forklift", capacity: "5.0T – 10T", image: "/images/solutions/hero.webp", href: "/products/rough-terrain" },
+  {
+    id: "a2-series",
+    name: "A2 Series Forklift",
+    capacity: "4T – 5.5T",
+    description: "Agile diesel forklifts designed for dependable everyday warehouse, loading, and pallet handling.",
+    image: "/images/products/a2.jpeg",
+    href: "/products/a2-series",
+  },
+  {
+    id: "x-series",
+    name: "X Series Forklift",
+    capacity: "5T – 10T",
+    description: "Higher-capacity diesel performance engineered for factories, manufacturing floors, and logistics hubs.",
+    image: "/images/products/x-series.jpeg",
+    href: "/products/x-series",
+  },
+  {
+    id: "x-series-heavy",
+    name: "X Series Heavy Forklift",
+    capacity: "12T – 16T",
+    description: "High-capacity heavy lifters built for ports, terminals, steel yards, and bulk cargo operations.",
+    image: "/images/products/x-series-heavy.jpeg",
+    href: "/products/x-series-heavy",
+  },
+  {
+    id: "rough-terrain",
+    name: "Rough Terrain",
+    capacity: "5T – 10T",
+    description: "Specialised outdoor 2WD and 4WD forklifts built for uneven surfaces, construction sites, and timber yards.",
+    image: "/images/products/terrain.jpeg",
+    href: "/products/rough-terrain",
+  },
 ];
 
 export const reasons = [
@@ -38,7 +65,25 @@ export const filters = [
 ];
 
 export const solutions = [
-  { title: "Beyond The Pavement", image: "/images/pavement.webp", wide: false },
-  { title: "Industry Solutions", image: "/images/industry.webp", wide: true },
-  { title: "Industry Solutions", image: "/images/parts.webp", wide: true },
+  {
+    title: "Beyond The Pavement",
+    description: "Explore our rough terrain forklift range, designed for demanding outdoor environments, uneven surfaces, construction sites, timber yards, and other challenging applications.",
+    image: "/images/beyond-pavement.webp",
+    href: "/products/rough-terrain",
+    wide: false,
+  },
+  {
+    title: "Industry Solutions",
+    description: "From warehouse operations to heavy industrial applications, discover equipment designed to support your industry's material handling requirements.",
+    image: "/images/industry-solutions.webp",
+    href: "/solutions",
+    wide: true,
+  },
+  {
+    title: "Parts & Service",
+    description: "Reliable equipment deserves dependable support. Contact our team for information about parts, maintenance, and service assistance.",
+    image: "/images/parts-service.webp",
+    href: "/contact",
+    wide: true,
+  },
 ];

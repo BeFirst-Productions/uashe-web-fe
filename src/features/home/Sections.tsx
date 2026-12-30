@@ -46,11 +46,14 @@ export function Solutions() {
           <StaggerItem key={s.image} preset="zoom" className={clsx("min-h-72", !s.wide && "min-h-[520px] lg:row-span-2")}>
             <TiltCard maxTilt={4.5} className="rounded-2xl">
               <div className="absolute inset-0 overflow-hidden rounded-2xl">
-                <Image src={s.image} alt="" fill sizes="(max-width:1024px) 100vw, 720px" className="object-cover" />
+                <Image src={s.image} alt={s.title} fill sizes="(max-width:1024px) 100vw, 720px" className="object-cover" />
               </div>
               <TiltLayer depth={24} className="pointer-events-none absolute inset-x-4 bottom-4">
-                <Link href="/solutions" className="pointer-events-auto flex items-center justify-between gap-4 rounded-2xl bg-white/80 p-4 shadow-md backdrop-blur">
-                  <span><span className="block text-2xl font-bold text-navy">{s.title}</span><span className="text-sm">Ipsum dolor sit amet, consectetur adipiscing elit. Turpis molestie, dictum est a, mattis tellus.</span></span>
+                <Link href={s.href} className="pointer-events-auto flex items-center justify-between gap-4 rounded-2xl bg-white/85 p-4 shadow-md backdrop-blur">
+                  <span>
+                    <span className="block text-2xl font-bold text-navy">{s.title}</span>
+                    <span className="mt-1 block text-sm leading-snug text-ink/85">{s.description}</span>
+                  </span>
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-white"><ArrowUpRight className="size-5" aria-hidden /></span>
                 </Link>
               </TiltLayer>

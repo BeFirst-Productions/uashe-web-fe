@@ -4,24 +4,23 @@ import Image from "next/image";
 import {
   cubicBezier,
   useInView,
-  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
-  type MotionStyle,
   type MotionValue,
 } from "motion/react";
 import * as m from "motion/react-m";
 import { AnimatedHeading } from "@/components/motion/AnimatedHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Section";
+import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { AboutMast } from "./AboutForklift";
 
 const easeOut = cubicBezier(0.22, 1, 0.36, 1);
-const easeSmooth = cubicBezier(0.33, 1, 0.68, 1);
+const easeLift = cubicBezier(0.4, 0, 0.25, 1);
 const easeReel = [0.16, 1, 0.3, 1] as const;
 const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
@@ -80,251 +79,167 @@ function VariantsBadge({ active, reduce }: { active?: boolean; reduce: boolean |
   );
 }
 
-function AboutCrane({
-  craneStyle,
-  reduce,
-}: {
-  craneStyle?: MotionStyle;
-  reduce: boolean | null;
-}) {
-  return (
-    <div
-      className="pointer-events-none absolute -top-16 bottom-[230px] right-0 hidden w-[240px] overflow-hidden lg:block"
-      aria-hidden
-    >
-      {/* Ceiling-anchored pendulum pivot: cables stay attached at top while swinging automatically */}
-      <m.div
-        animate={reduce ? undefined : { rotate: [-2.4, 2.4, -2.4] }}
-        transition={reduce ? undefined : { duration: 4.4, ease: "easeInOut", repeat: Infinity }}
-        style={{ transformOrigin: "50% 0%" }}
-        className="relative mx-auto h-full w-[220px]"
-      >
-        <m.div style={craneStyle} className="relative w-full">
-          {/* Seamless vertical cable extension sliced from top of crane.webp for deep descent */}
-          <div className="pointer-events-none absolute bottom-[calc(100%-2px)] left-0 h-[360px] w-full overflow-hidden">
-            <img
-              src="/images/crane.webp"
-              alt=""
-              width={638}
-              height={437}
-              className="h-[2200px] w-[360px] max-w-none -translate-x-[118px] object-fill"
-            />
-          </div>
-          <Image
-            src="/images/crane.webp"
-            alt=""
-            width={638}
-            height={437}
-            loading="eager"
-            className="-mt-1 w-[360px] max-w-none -translate-x-[118px]"
-          />
-        </m.div>
-      </m.div>
-    </div>
-  );
-}
-
-function AboutBody({
-  labelStyle,
-  headingStyle,
-  mediaStyle,
-  copyStyle,
-  craneStyle,
-  synced,
-  reduce,
-  headingActive,
-  badgeActive,
-  watermarkRef,
-}: {
-  labelStyle?: MotionStyle;
-  headingStyle?: MotionStyle;
-  mediaStyle?: MotionStyle;
-  copyStyle?: MotionStyle;
-  craneStyle?: MotionStyle;
-  synced: boolean;
-  reduce: boolean | null;
-  headingActive?: boolean;
-  badgeActive?: boolean;
-  watermarkRef?: React.RefObject<HTMLImageElement | null>;
-}) {
+function AboutCopyContent() {
   return (
     <>
-      <AboutCrane craneStyle={craneStyle} reduce={reduce} />
-      <Image
-        ref={watermarkRef}
-        src="/images/watermark.webp"
-        alt=""
-        width={420}
-        height={295}
-        className="pointer-events-none absolute -bottom-12 right-6 hidden mix-blend-multiply lg:block"
-      />
-      <div className="relative grid gap-x-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        {synced ? (
-          <m.div style={labelStyle}>
-            <SectionLabel index="01">The UASHE Standard</SectionLabel>
-          </m.div>
-        ) : (
-          <SectionLabel index="01">The UASHE Standard</SectionLabel>
-        )}
-
-        {synced ? (
-          <m.div style={headingStyle}>
-            <AnimatedHeading
-              as="h2"
-              active={headingActive}
-              delay={0.14}
-              className="mb-10 font-display text-4xl font-semibold leading-tight lg:pr-32 lg:text-5xl xl:pr-44 xl:text-6xl"
-              lines={[{ text: "Your Trusted Partner" }, { text: "In", accent: "Material Handling." }]}
-            />
-          </m.div>
-        ) : (
-          <Reveal>
-            <AnimatedHeading
-              as="h2"
-              className="mb-10 font-display text-4xl font-semibold leading-tight lg:pr-32 lg:text-5xl xl:pr-44 xl:text-6xl"
-              lines={[{ text: "Your Trusted Partner" }, { text: "In", accent: "Material Handling." }]}
-            />
-          </Reveal>
-        )}
-
-        {(() => {
-          const media = (
-            <>
-              <VariantsBadge active={synced ? badgeActive : undefined} reduce={reduce} />
-              <Image
-                src="/images/about.webp"
-                alt="Operator driving a loaded forklift in a warehouse"
-                width={1505}
-                height={1045}
-                sizes="(max-width:1024px) 100vw, 560px"
-                loading={synced ? "eager" : undefined}
-                className="ml-4 aspect-[6/5] w-[calc(100%-1rem)] rounded-xl object-cover"
-              />
-            </>
-          );
-          return synced ? (
-            <m.div style={mediaStyle} className="relative pt-9">
-              {media}
-            </m.div>
-          ) : (
-            <Reveal preset="clip" className="relative pt-9">
-              {media}
-            </Reveal>
-          );
-        })()}
-
-        {(() => {
-          const copy = (
-            <>
-              <p className="mb-4 text-xl font-medium">
-                United Al Saqer Heavy Equipment L.L.C. brings dependable lifting solutions to the industries that keep the region moving.
-              </p>
-              <p className="mb-6 text-sm leading-relaxed text-ink/70">
-                We understand that every lifting operation demands reliability, performance, and the right equipment. Whether you are handling materials in a warehouse, moving heavy cargo in a port, or operating across demanding industrial environments, UASHE-LIFT offers forklift solutions matched to your requirements. With a commitment to quality products and customer-focused service, we help businesses improve material handling efficiency and keep their operations moving.
-              </p>
-              <Button href="/why-uashe">View More</Button>
-            </>
-          );
-          return synced ? (
-            <m.div style={copyStyle} className="mt-8 max-w-xl lg:mt-12 lg:pr-32 xl:pr-20">
-              {copy}
-            </m.div>
-          ) : (
-            <Reveal preset="right" delay={0.15} className="mt-8 max-w-xl lg:mt-12 lg:pr-32 xl:pr-20">
-              {copy}
-            </Reveal>
-          );
-        })()}
-      </div>
+      <p className="mb-4 text-xl font-medium">
+        United Al Saqer Heavy Equipment L.L.C. brings dependable lifting solutions to the industries that keep the region moving.
+      </p>
+      <p className="mb-6 text-sm leading-relaxed text-ink/70">
+        We understand that every lifting operation demands reliability, performance, and the right equipment. Whether you are handling materials in a warehouse, moving heavy cargo in a port, or operating across demanding industrial environments, UASHE-LIFT offers forklift solutions matched to your requirements. With a commitment to quality products and customer-focused service, we help businesses improve material handling efficiency and keep their operations moving.
+      </p>
+      <Button href="/why-uashe">View More</Button>
     </>
   );
 }
 
 function SyncedAbout({ progress, reduce }: { progress: MotionValue<number>; reduce: boolean | null }) {
   const sectionWrapperRef = useRef<HTMLDivElement>(null);
-  const watermarkRef = useRef<HTMLImageElement>(null);
-  const extraDrop = useMotionValue(210);
+  const liftBoxRef = useRef<HTMLDivElement>(null);
   const [headingActive, setHeadingActive] = useState(false);
   const [badgeActive, setBadgeActive] = useState(false);
 
-  useMotionValueEvent(progress, "change", (latest) => {
-    if (latest >= 0.48 && !headingActive) setHeadingActive(true);
-    if (latest >= 0.48 && !badgeActive) setBadgeActive(true);
-  });
-
-  useEffect(() => {
-    const cur = progress.get();
-    if (cur >= 0.48) {
-      setHeadingActive(true);
-      setBadgeActive(true);
-    }
-  }, [progress]);
-
-  const sectionOpacity = useTransform(progress, [0.3, 0.46], [0, 1]);
-  const labelOpacity = useTransform(progress, [0.32, 0.54], [0, 1]);
-  const labelY = useTransform(progress, [0.32, 0.64], [24, 0], { ease: easeOut });
-  const headingOpacity = useTransform(progress, [0.34, 0.6], [0, 1]);
-  const headingY = useTransform(progress, [0.34, 0.68], [32, 0], { ease: easeOut });
-  const mediaOpacity = useTransform(progress, [0.38, 0.66], [0, 1]);
-  const mediaY = useTransform(progress, [0.38, 0.78], [48, 0], { ease: easeOut });
-  const mediaScale = useTransform(progress, [0.38, 0.78], [0.94, 1], { ease: easeOut });
-  const copyOpacity = useTransform(progress, [0.42, 0.74], [0, 1]);
-  const copyX = useTransform(progress, [0.42, 0.82], [36, 0], { ease: easeOut });
-
-  // Stage 1: Crane lowers gently from top right as Hero exits [0.48 -> 0.98].
-  const craneOpacity = useTransform(progress, [0.48, 0.68], [0, 1]);
-  const craneStage1Y = useTransform(progress, [0.48, 0.98], [-260, 0], { ease: easeSmooth });
-
-  // Stage 2: Wider 52vh scroll window with smoothstep easing so descent glides smoothly with scroll.
-  const { scrollYProgress: stage2Progress } = useScroll({
+  const { scrollYProgress: rawStage2 } = useScroll({
     target: sectionWrapperRef,
-    offset: ["start 22vh", "start -30vh"],
+    offset: ["start 30vh", "end end"],
+  });
+  const s2 = useSpring(rawStage2, { stiffness: 78, damping: 20, mass: 0.9 });
+
+  useMotionValueEvent(progress, "change", (latest) => {
+    if (latest >= 0.42 && !badgeActive) setBadgeActive(true);
+    if (latest >= 0.44 && !headingActive) setHeadingActive(true);
   });
 
-  const rawCraneY = useTransform(
-    [craneStage1Y, stage2Progress, extraDrop],
-    ([y1, s2, drop]: number[]) => {
-      const smooth = s2 * s2 * (3 - 2 * s2);
-      return y1 + smooth * drop;
-    },
-  );
-  const craneY = useSpring(rawCraneY, { stiffness: 75, damping: 20, mass: 1 });
+  useMotionValueEvent(rawStage2, "change", (latest) => {
+    if (latest >= 0.01 && !headingActive) setHeadingActive(true);
+    if (latest >= 0.01 && !badgeActive) setBadgeActive(true);
+  });
 
   useEffect(() => {
-    const updateDrop = () => {
-      const wm = watermarkRef.current;
-      if (!wm) return;
-      // Crane hook rests ~183px below container top at stage 1 (y=0); land ~14px above watermark top.
-      extraDrop.set(Math.max(85, wm.offsetTop - 197));
-    };
-    updateDrop();
-    const ro = new ResizeObserver(updateDrop);
-    if (sectionWrapperRef.current) ro.observe(sectionWrapperRef.current);
-    window.addEventListener("resize", updateDrop);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", updateDrop);
-    };
-  }, [extraDrop]);
+    if (progress.get() >= 0.42 || rawStage2.get() >= 0.01) setBadgeActive(true);
+    if (progress.get() >= 0.44 || rawStage2.get() >= 0.01) setHeadingActive(true);
+  }, [progress, rawStage2]);
+
+  // Entrance handoff as overhead crane pulls Hero out [progress: 0.30 -> 0.85]
+  // Left label & warehouse image appear first cleanly, followed by grounded mast and copy.
+  const sectionOpacity = useTransform(progress, [0.28, 0.44], [0, 1]);
+  const labelOpacity = useTransform(progress, [0.3, 0.5], [0, 1]);
+  const labelY = useTransform(progress, [0.3, 0.58], [22, 0], { ease: easeOut });
+  const photoOpacity = useTransform(progress, [0.3, 0.52], [0, 1]);
+  const photoClip = useTransform(
+    progress,
+    [0.3, 0.68],
+    ["inset(85% 0% 0% 0% round 0.75rem)", "inset(0% 0% 0% 0% round 0.75rem)"],
+    { ease: easeOut },
+  );
+  const photoY = useTransform(progress, [0.3, 0.68], [28, 0], { ease: easeOut });
+  const headingOpacity = useTransform(progress, [0.36, 0.64], [0, 1]);
+
+  const mastOpacity = useTransform(progress, [0.38, 0.66], [0, 1]);
+  const mastEntryY = useTransform(progress, [0.38, 0.84], [-28, 0], { ease: easeOut });
+
+  // Synchronized hydraulic lift [0 -> 0.72]:
+  // Balanced easing keeps mast forks, heading, copy, and "View More" button finishing together cleanly.
+  const carriageY = useTransform(s2, [0, 0.72], ["50%", "0%"], { ease: easeLift });
+  const liftRemaining = useTransform(s2, [0, 0.72], [1, 0], { ease: easeLift });
+  const contentOpacity = useTransform(s2, [0, 0.4], [0.6, 1]);
+
+  useMotionValueEvent(liftRemaining, "change", (v) => {
+    liftBoxRef.current?.style.setProperty("--lift", v.toFixed(4));
+  });
+  useEffect(() => {
+    liftBoxRef.current?.style.setProperty("--lift", liftRemaining.get().toFixed(4));
+  }, [liftRemaining]);
+
+  const copyY = useTransform(s2, [0, 0.72], [76, 0], { ease: easeLift });
+  const copyOpacity = useTransform(s2, [0, 0.42], [0.5, 1]);
+
+  const watermarkOpacity = useTransform(s2, [0.2, 0.68], [0, 0.85]);
+  const watermarkY = useTransform(s2, [0.2, 0.68], [20, 0], { ease: easeLift });
 
   return (
-    <div ref={sectionWrapperRef}>
-      <m.div style={{ opacity: sectionOpacity }}>
-        <Section className="overflow-x-clip" containerClassName="relative">
-          <AboutBody
-            synced
-            reduce={reduce}
-            headingActive={headingActive}
-            badgeActive={badgeActive}
-            watermarkRef={watermarkRef}
-            labelStyle={{ opacity: labelOpacity, y: labelY }}
-            headingStyle={{ opacity: headingOpacity, y: headingY }}
-            mediaStyle={{ opacity: mediaOpacity, y: mediaY, scale: mediaScale }}
-            copyStyle={{ opacity: copyOpacity, x: copyX }}
-            craneStyle={{ opacity: craneOpacity, y: craneY }}
-          />
-        </Section>
-      </m.div>
+    <div ref={sectionWrapperRef} className="lg:h-[155vh]">
+      <div className="lg:sticky lg:top-20 lg:flex lg:min-h-[calc(100vh-5rem)] lg:items-center">
+        <m.div style={{ opacity: sectionOpacity }} className="w-full">
+          <section className="relative overflow-x-clip py-12 lg:py-10">
+            {/* Desktop right-end forklift mast flush to the viewport right edge with zero right gap */}
+            <AboutMast
+              carriageY={carriageY}
+              mastOpacity={mastOpacity}
+              mastY={mastEntryY}
+              className="pointer-events-none absolute right-0 top-4 z-20 hidden w-[250px] translate-x-[15.5%] lg:block xl:w-[305px] min-[1400px]:w-[340px]"
+            />
+
+            <Container className="relative">
+              <m.div
+                style={{ opacity: watermarkOpacity, y: watermarkY }}
+                aria-hidden
+                className="pointer-events-none absolute -bottom-12 right-6 hidden mix-blend-multiply lg:block"
+              >
+                <Image src="/images/watermark.webp" alt="" width={420} height={295} />
+              </m.div>
+
+              <div className="relative grid gap-x-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                <m.div style={{ opacity: labelOpacity, y: labelY }}>
+                  <SectionLabel index="01">The UASHE Standard</SectionLabel>
+                </m.div>
+
+                <m.div style={{ opacity: headingOpacity }} className="flex items-start justify-between gap-3 lg:block">
+                  <div
+                    ref={liftBoxRef}
+                    style={{
+                      transform: "translate3d(0, calc(var(--lift, 1) * var(--lift-dist, 34px)), 0)",
+                    }}
+                    className="min-w-0 flex-1 will-change-transform [--lift-dist:28px] lg:[--lift-dist:76px]"
+                  >
+                    <m.div style={{ opacity: contentOpacity }}>
+                      <AnimatedHeading
+                        as="h2"
+                        active={headingActive}
+                        delay={0.08}
+                        className="mb-6 font-display text-3xl font-semibold leading-tight sm:text-5xl lg:mb-10 lg:pr-44 lg:text-[2.15rem] xl:pr-56 xl:text-[2.85rem] min-[1400px]:pr-64 min-[1400px]:text-[3.25rem]"
+                        lines={[{ text: "Your Trusted Partner" }, { text: "In", accent: "Material Handling." }]}
+                      />
+                    </m.div>
+                  </div>
+
+                  {/* Compact synchronized mast for mobile & tablet viewports */}
+                  <AboutMast
+                    carriageY={carriageY}
+                    mastOpacity={mastOpacity}
+                    className="pointer-events-none -mr-4 w-24 shrink-0 translate-x-[14%] sm:w-32 lg:hidden"
+                  />
+                </m.div>
+
+                <div className="relative pt-6 lg:pt-9">
+                  <VariantsBadge active={badgeActive} reduce={reduce} />
+                  <m.div
+                    style={{ opacity: photoOpacity, clipPath: photoClip, y: photoY }}
+                    className="ml-4 overflow-hidden rounded-xl will-change-[clip-path,transform,opacity]"
+                  >
+                    <Image
+                      src="/images/about.webp"
+                      alt="Operator driving a loaded forklift in a warehouse"
+                      width={1505}
+                      height={1045}
+                      sizes="(max-width:1024px) 100vw, 560px"
+                      loading="eager"
+                      className="aspect-[6/5] w-full object-cover"
+                    />
+                  </m.div>
+                </div>
+
+                <m.div
+                  style={{ opacity: copyOpacity, y: copyY }}
+                  className="mt-8 max-w-xl lg:mt-12 lg:pr-44 xl:pr-56 min-[1400px]:pr-64"
+                >
+                  <AboutCopyContent />
+                </m.div>
+              </div>
+            </Container>
+          </section>
+        </m.div>
+      </div>
     </div>
   );
 }
@@ -335,8 +250,44 @@ export function About({ progress }: { progress?: MotionValue<number> }) {
     return <SyncedAbout progress={progress} reduce={reduce} />;
   }
   return (
-    <Section className="overflow-x-clip" containerClassName="relative">
-      <AboutBody synced={false} reduce={reduce} />
-    </Section>
+    <section className="relative overflow-x-clip py-12 lg:py-16">
+      <AboutMast
+        carriageY="0%"
+        className="pointer-events-none absolute right-0 top-10 z-20 hidden w-[250px] translate-x-[15.5%] lg:block xl:w-[305px] min-[1400px]:w-[340px]"
+      />
+      <Container className="relative">
+        <Image
+          src="/images/watermark.webp"
+          alt=""
+          width={420}
+          height={295}
+          className="pointer-events-none absolute -bottom-12 right-6 hidden mix-blend-multiply lg:block"
+        />
+        <div className="relative grid gap-x-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionLabel index="01">The UASHE Standard</SectionLabel>
+          <Reveal>
+            <AnimatedHeading
+              as="h2"
+              className="mb-10 font-display text-4xl font-semibold leading-tight lg:pr-44 lg:text-[2.15rem] xl:pr-56 xl:text-[2.85rem] min-[1400px]:pr-64 min-[1400px]:text-[3.25rem]"
+              lines={[{ text: "Your Trusted Partner" }, { text: "In", accent: "Material Handling." }]}
+            />
+          </Reveal>
+          <Reveal preset="clip" className="relative pt-9">
+            <VariantsBadge reduce={reduce} />
+            <Image
+              src="/images/about.webp"
+              alt="Operator driving a loaded forklift in a warehouse"
+              width={1505}
+              height={1045}
+              sizes="(max-width:1024px) 100vw, 560px"
+              className="ml-4 aspect-[6/5] w-[calc(100%-1rem)] rounded-xl object-cover"
+            />
+          </Reveal>
+          <Reveal preset="right" delay={0.15} className="mt-8 max-w-xl lg:mt-12 lg:pr-44 xl:pr-56 min-[1400px]:pr-64">
+            <AboutCopyContent />
+          </Reveal>
+        </div>
+      </Container>
+    </section>
   );
 }

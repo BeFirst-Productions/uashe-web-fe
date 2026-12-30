@@ -15,7 +15,7 @@ export function ProductGrid() {
       {/* flex + justify-center keeps the second row centred, as in the design */}
       <Stagger className="mt-10 flex flex-wrap justify-center gap-6 lg:gap-10">
         {listing.map((p, i) => (
-          <StaggerItem key={i} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-5rem)/3)]">
+          <StaggerItem key={`${p.slug}-${i}`} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-5rem)/3)]">
             <ProductCard product={p} />
           </StaggerItem>
         ))}
