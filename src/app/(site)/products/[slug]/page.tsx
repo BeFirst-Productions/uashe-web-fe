@@ -12,7 +12,7 @@ export const generateMetadata = async ({ params }: Props) => {
   return product
     ? {
         title: `${product.name} (${product.models})`,
-        description: `${product.name} ${product.models} — ${product.load}, ${product.height}, ${product.fuel}.`,
+        description: product.summary,
       }
     : {};
 };

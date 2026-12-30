@@ -1,7 +1,5 @@
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Get a Quote" };
-
-export default function Page() {
-  return <PagePlaceholder title="Get a Quote" />;
+export default function QuotePage() {
+  redirect("/contact#enquiry");
 }

@@ -7,7 +7,7 @@ type Line = { text: string; accent?: string; className?: string };
 type Props = {
   /** accent: trailing words on the same line, in blue */
   lines: Line[];
-  as?: "h1" | "h2";
+  as?: "h1" | "h2" | "h3";
   className?: string;
   /** Uses CSS 3D perspective masked reveal immediately on mount for Hero titles */
   onLoad?: boolean;
