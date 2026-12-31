@@ -2,6 +2,7 @@ const img = (name: string) => `/images/products/${name}.webp`;
 
 export type ProductSpec = { label: string; value: string };
 export type ProductHighlight = { label: string; value: string };
+export type ProductGalleryImage = { src: string; label: string };
 
 export const products = [
   {
@@ -94,6 +95,32 @@ export const products = [
     summary:
       "7.0-tonne four-wheel-drive rough-terrain forklift powered by an 86 kW Euro IIIA Cummins QSF3.8 engine delivering 470 N·m peak torque across unpaved and outdoor sites.",
     image: img("rough-terrain"),
+    gallery: [
+      {
+        src: "/images/products/7t-rough-terrain/UASHE-LIFT-70_02_Front_Clean.jpg",
+        label: "Front Quarter",
+      },
+      {
+        src: "/images/products/7t-rough-terrain/UASHE-LIFT-70_03_Side.jpg",
+        label: "Left Profile",
+      },
+      {
+        src: "/images/products/7t-rough-terrain/UASHE-LIFT-70_06_Right_Side_Clean.jpg",
+        label: "Right Profile",
+      },
+      {
+        src: "/images/products/7t-rough-terrain/UASHE-LIFT-70_04_Rear.jpg",
+        label: "Rear Quarter",
+      },
+      {
+        src: "/images/products/7t-rough-terrain/UASHE-LIFT-70_01_Front_Title.jpg",
+        label: "Front Showcase",
+      },
+      {
+        src: "/images/products/7t-rough-terrain/UASHE-LIFT-70_05_Right_Side_Title.jpg",
+        label: "Side Showcase",
+      },
+    ] satisfies ProductGalleryImage[],
     highlights: [
       { label: "Drivetrain", value: "7.0 Ton 4×4" },
       { label: "Output", value: "86 kW / 470 N·m" },
@@ -207,5 +234,7 @@ export const products = [
   },
 ];
 
-export type Product = (typeof products)[number];
+export type Product = (typeof products)[number] & {
+  gallery?: readonly ProductGalleryImage[];
+};
 export const listing = products;

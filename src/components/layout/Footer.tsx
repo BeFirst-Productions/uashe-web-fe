@@ -126,11 +126,11 @@ export function Footer() {
 
             <m.div custom={1} variants={columnVariants} className={col}>
               <h2 className="font-semibold uppercase">Products</h2>
-              <ul className="space-y-3 md:pl-24">
-                {site.series.map((s) => (
-                  <li key={s}>
-                    <Link href="/products" className="inline-block transition-all hover:translate-x-1 hover:text-blue">
-                      » {s}
+              <ul className="space-y-3 pb-6 lg:pl-10 xl:pl-16">
+                {site.products.map((p) => (
+                  <li key={p.href}>
+                    <Link href={p.href} className="inline-block transition-all hover:translate-x-1 hover:text-blue">
+                      » {p.label}
                     </Link>
                   </li>
                 ))}

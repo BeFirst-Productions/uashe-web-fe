@@ -15,6 +15,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { products, type Product } from "./data";
+import { ProductGallery } from "./ProductGallery";
 
 const highlightIcons = [Weight, ArrowUpFromLine, Fuel, Cog] as const;
 
@@ -64,28 +65,37 @@ export function ProductDetails({ product }: { product: Product }) {
         <div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:gap-y-8">
           {/* Left Top: Studio Showcase + Quick Telemetry Strip */}
           <div className="lg:col-start-1 lg:row-start-1 lg:self-start">
-            <div className="animate-rise overflow-hidden rounded-3xl border border-ink/10 bg-gradient-to-b from-mist/70 via-white to-white p-5 shadow-sm sm:p-8">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-xs font-semibold text-navy shadow-2xs">
-                  <span className="size-1.5 rounded-full bg-red" aria-hidden />
-                  {product.models}
-                </span>
-                <span className="rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold text-blue">
-                  Model Year {product.year}
-                </span>
-              </div>
+            {product.gallery?.length ? (
+              <ProductGallery
+                images={product.gallery}
+                productName={product.name}
+                model={product.models}
+                year={product.year}
+              />
+            ) : (
+              <div className="animate-rise overflow-hidden rounded-3xl border border-ink/10 bg-gradient-to-b from-mist/70 via-white to-white p-5 shadow-sm sm:p-8">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-xs font-semibold text-navy shadow-2xs">
+                    <span className="size-1.5 rounded-full bg-red" aria-hidden />
+                    {product.models}
+                  </span>
+                  <span className="rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold text-blue">
+                    Model Year {product.year}
+                  </span>
+                </div>
 
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src={product.image}
-                  alt={`${product.name} (${product.models}) forklift`}
-                  fill
-                  preload
-                  sizes="(max-width:1024px) 100vw, 620px"
-                  className="object-contain mix-blend-multiply"
-                />
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src={product.image}
+                    alt={`${product.name} (${product.models}) forklift`}
+                    fill
+                    preload
+                    sizes="(max-width:1024px) 100vw, 620px"
+                    className="object-contain mix-blend-multiply"
+                  />
+                </div>
               </div>
-            </div>
+            )}
             <p className="mt-2.5 text-xs text-ink/55">Picture shown is for illustrative purposes only.</p>
 
             {/* Key Specs Snapshot */}

@@ -11,5 +11,11 @@ export const site = {
     { label: "Products", href: "/products" },
     { label: "Contacts", href: "/contact" },
   ],
-  series: ["A2 Series", "X Series", "X Series Heavy", "Rough Terrain"],
+  products: [
+    { label: "3 Ton Forklift", href: "/products/3t-forklift" },
+    { label: "5 Ton Forklift", href: "/products/5t-forklift" },
+    { label: "7 Ton 4×4 Rough Terrain", href: "/products/7t-rough-terrain" },
+    { label: "10 Ton Forklift", href: "/products/10t-forklift" },
+    { label: "16 Ton Forklift", href: "/products/16t-forklift" },
+  ],
 } as const;
