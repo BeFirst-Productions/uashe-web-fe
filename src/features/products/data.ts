@@ -55,7 +55,22 @@ export const products = [
     fuel: "Mitsubishi S6S diesel",
     summary:
       "Dependable 5.0-tonne diesel forklift built around a Mitsubishi S6S engine, super-elastic tyres, and a 4.5 m triplex full-free mast for continuous warehouse and yard shifts.",
-    image: img("x"),
+    image: "/images/products/100/UASHE-LIFT-100_03_Left_Side.jpg",
+    cardImageClass: "object-cover object-[50%_58%]",
+    gallery: [
+      {
+        src: "/images/products/100/UASHE-LIFT-100_02_Front_Clean.jpg",
+        label: "Front Quarter",
+      },
+      {
+        src: "/images/products/100/UASHE-LIFT-100_03_Left_Side.jpg",
+        label: "Left Profile",
+      },
+      {
+        src: "/images/products/100/UASHE-LIFT-100_01_Front_Title.jpg",
+        label: "Front Showcase",
+      },
+    ] satisfies ProductGalleryImage[],
     highlights: [
       { label: "Rated Load", value: "5.0 Ton" },
       { label: "Mast Lift", value: "4.5 m Triplex" },
@@ -160,7 +175,22 @@ export const products = [
     fuel: "ISUZU A-6BG1QP diesel",
     summary:
       "Heavy-duty 10.0-tonne industrial handler pairing an ISUZU A-6BG1QP diesel engine with an Okamura transmission, front dual solid tyres, and an enclosed AC cabin.",
-    image: img("x"),
+    image: "/images/products/100/UASHE-LIFT-100_03_Left_Side.jpg",
+    cardImageClass: "object-cover object-[50%_58%]",
+    gallery: [
+      {
+        src: "/images/products/100/UASHE-LIFT-100_02_Front_Clean.jpg",
+        label: "Front Quarter",
+      },
+      {
+        src: "/images/products/100/UASHE-LIFT-100_03_Left_Side.jpg",
+        label: "Left Profile",
+      },
+      {
+        src: "/images/products/100/UASHE-LIFT-100_01_Front_Title.jpg",
+        label: "Front Showcase",
+      },
+    ] satisfies ProductGalleryImage[],
     highlights: [
       { label: "Rated Load", value: "10.0 Ton" },
       { label: "Transmission", value: "Okamura" },
@@ -203,7 +233,30 @@ export const products = [
     fuel: "Cummins QSB 6.7-C160 diesel",
     summary:
       "Flagship 16.0-tonne heavy forklift driven by a Cummins QSB 6.7-C160 diesel engine and Okamura transmission, complete with climate-controlled HC cabin and fork positioner.",
-    image: img("x-heavy"),
+    image: "/images/products/160/UASHE-LIFT-160_04_Right_Side.jpg",
+    cardImageClass: "object-cover object-[50%_57%]",
+    gallery: [
+      {
+        src: "/images/products/160/UASHE-LIFT-160_02_Front_Clean.jpg",
+        label: "Front Quarter",
+      },
+      {
+        src: "/images/products/160/UASHE-LIFT-160_04_Right_Side.jpg",
+        label: "Right Profile",
+      },
+      {
+        src: "/images/products/160/UASHE-LIFT-160_03_Straight_Front.jpg",
+        label: "Mast Front",
+      },
+      {
+        src: "/images/products/160/UASHE-LIFT-160_05_Front_Right.jpg",
+        label: "Front Right",
+      },
+      {
+        src: "/images/products/160/UASHE-LIFT-160_01_Front_Title.jpg",
+        label: "Front Showcase",
+      },
+    ] satisfies ProductGalleryImage[],
     highlights: [
       { label: "Rated Load", value: "16.0 Ton" },
       { label: "Transmission", value: "Okamura (China)" },
@@ -235,6 +288,7 @@ export const products = [
 ];
 
 export type Product = (typeof products)[number] & {
+  cardImageClass?: string;
   gallery?: readonly ProductGalleryImage[];
 };
 export const listing = products;

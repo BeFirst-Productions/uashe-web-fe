@@ -214,14 +214,16 @@ export function ProductDetails({ product }: { product: Product }) {
               href={`/products/${item.slug}`}
               className="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue/30 hover:shadow-md"
             >
-              <div className="relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-xl bg-mist/60 p-2">
+              <div className="relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-xl bg-mist/60">
                 <Image
                   src={item.image}
                   alt={item.name}
-                  width={900}
-                  height={536}
+                  fill
                   sizes="(max-width:640px) 100vw, 280px"
-                  className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                  className={clsx(
+                    "mix-blend-multiply transition-transform duration-300 group-hover:scale-105",
+                    item.cardImageClass ?? "object-contain p-2",
+                  )}
                 />
               </div>
               <div className="flex items-start justify-between gap-2">

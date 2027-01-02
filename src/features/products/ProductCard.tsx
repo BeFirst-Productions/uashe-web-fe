@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import clsx from "clsx";
 import { ArrowUpFromLine, ChevronRight, Fuel, Weight } from "lucide-react";
 import { TiltCard, TiltLayer } from "@/components/motion/TiltCard";
-import type { products } from "./data";
+import type { Product } from "./data";
 
-export function ProductCard({ product }: { product: (typeof products)[number] }) {
+export function ProductCard({ product }: { product: Product }) {
   const specs = [
     { icon: Weight, label: "Load capacity", value: product.load },
     { icon: ArrowUpFromLine, label: "Lift height", value: product.height },
@@ -18,14 +19,15 @@ export function ProductCard({ product }: { product: (typeof products)[number] })
           className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
         >
           <TiltLayer depth={28} className="mb-4">
-            <Image
-              src={product.image}
-              alt={`${product.name} forklift`}
-              width={900}
-              height={536}
-              sizes="(max-width:640px) 100vw, 420px"
-              className="h-auto w-full mix-blend-multiply"
-            />
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl">
+              <Image
+                src={product.image}
+                alt={`${product.name} forklift`}
+                fill
+                sizes="(max-width:640px) 100vw, 420px"
+                className={clsx("mix-blend-multiply", product.cardImageClass ?? "object-contain")}
+              />
+            </div>
           </TiltLayer>
           <TiltLayer depth={16}>
             <h3 className="text-xl font-bold text-ink transition-colors group-hover:text-navy">{product.name}</h3>

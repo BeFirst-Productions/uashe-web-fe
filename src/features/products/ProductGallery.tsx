@@ -138,7 +138,14 @@ export function ProductGallery({ images, productName, model, year }: Props) {
       <div
         role="group"
         aria-label={`${productName} image gallery`}
-        className="grid grid-cols-3 gap-2.5 sm:grid-cols-6"
+        className={clsx(
+          "grid gap-2.5",
+          images.length === 3
+            ? "grid-cols-3"
+            : images.length === 5
+              ? "grid-cols-3 sm:grid-cols-5"
+              : "grid-cols-3 sm:grid-cols-6",
+        )}
       >
         {images.map((item, idx) => {
           const isSelected = idx === activeIndex;
